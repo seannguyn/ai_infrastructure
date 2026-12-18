@@ -1,0 +1,18 @@
+# GPU time-slicing (Lab 05): advertise each physical GPU as 4 schedulable nvidia.com/gpu "replicas".
+# No memory or fault isolation between pods. Compare with MIG (Lab 08).
+# Source: NVIDIA GPU Operator docs, "Time-Slicing GPUs in Kubernetes".
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: time-slicing-config-all
+  namespace: gpu-operator
+data:
+  any: |-
+    version: v1
+    flags:
+      migStrategy: none
+    sharing:
+      timeSlicing:
+        resources:
+        - name: nvidia.com/gpu
+          replicas: 4

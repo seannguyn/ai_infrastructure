@@ -1,0 +1,6 @@
+# /etc/rancher/k3s/config.yaml for Lab 05 (copy it there BEFORE installing k3s).
+# k3s auto-detects the NVIDIA container runtime if nvidia-container-toolkit is installed first,
+# and creates a RuntimeClass named "nvidia". Making it the default runtime means every pod
+# (including the GPU Operator's device plugin) can see the driver libraries.
+write-kubeconfig-mode: "0644"
+default-runtime: nvidia

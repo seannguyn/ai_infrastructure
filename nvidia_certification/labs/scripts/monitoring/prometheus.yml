@@ -1,0 +1,13 @@
+# Prometheus config for Lab 04: scrape dcgm-exporter every 5 s.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: dcgm-exporter
+    static_configs:
+      - targets: ["dcgm-exporter:9400"]   # container name on the 'gpumon' docker network
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
